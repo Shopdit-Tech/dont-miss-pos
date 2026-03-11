@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Schoolbell&family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+/* Customer Note Paper Theme */
+.customer-theme {
+  --paper-cream: #FFF8F0;
+  --paper-warm: #FDF5E6;
+  --paper-line: #E8D5B7;
+  --paper-brown: #8B7355;
+  --paper-ink: #2D2D2D;
+  --paper-accent: #E74C3C;
+  font-family: 'Caveat', 'Patrick Hand', cursive;
+}
+
+.customer-theme .paper-bg {
+  background-color: var(--paper-cream);
+  background-image:
+    repeating-linear-gradient(
+      transparent,
+      transparent 31px,
+      var(--paper-line) 31px,
+      var(--paper-line) 32px
+    );
+  background-position: 0 40px;
+}
+
+.customer-theme .paper-card {
+  background-color: var(--paper-warm);
+  border: 1px solid var(--paper-line);
+  border-radius: 4px;
+  box-shadow: 2px 3px 8px rgba(139, 115, 85, 0.15);
+  position: relative;
+}
+
+.customer-theme .paper-card::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px dashed var(--paper-line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.customer-theme .tape {
+  position: relative;
+}
+
+.customer-theme .tape::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 60px;
+  height: 20px;
+  background: rgba(255, 234, 167, 0.7);
+  border: 1px solid rgba(200, 180, 120, 0.3);
+}
+
+.customer-theme .stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--paper-accent);
+  border-radius: 4px;
+  color: var(--paper-accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+
+/* Staff/Admin Theme - Lattice-inspired */
+.staff-theme,
+.admin-theme {
+  font-family: 'Schoolbell', 'Inter', 'Noto Sans Thai', sans-serif;
+  --admin-bg: #F9FAFB;
+  --admin-sidebar: #1E293B;
+  --admin-sidebar-hover: #334155;
+  --admin-sidebar-active: #6366F1;
+  --admin-primary: #6366F1;
+  --admin-primary-hover: #4F46E5;
+  --admin-card: #FFFFFF;
+  --admin-border: #E5E7EB;
+  --admin-text: #111827;
+  --admin-muted: #6B7280;
+  --admin-success: #10B981;
+  --admin-warning: #F59E0B;
+  --admin-danger: #EF4444;
+}
+
+.admin-theme .admin-card {
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.admin-theme .admin-sidebar {
+  background: var(--admin-sidebar);
+  color: #94A3B8;
+}
+
+.admin-theme .admin-sidebar a.active {
+  background: var(--admin-sidebar-active);
+  color: white;
+  border-radius: 8px;
+}
+
+/* Ant Design Overrides */
+.ant-layout {
+  min-height: 100vh;
+}
+
+.ant-layout-sider {
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+}
+
+.ant-menu-item-selected {
+  font-weight: 600;
+}
+
+/* KDS Theme (Kitchen Display) */
+.kds-theme {
+  font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+  background-color: #1a1a2e;
+  color: #eee;
+}
+
+.kds-card {
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+  font-size: 16px;
+}
+
+.kds-card.status-new {
+  background-color: #16213e;
+  border-left: 4px solid #e94560;
+}
+
+.kds-card.status-preparing {
+  background-color: #1a1a2e;
+  border-left: 4px solid #faad14;
+}
+
+.kds-card.status-ready {
+  background-color: #0f3460;
+  border-left: 4px solid #52c41a;
+}
+
+.kds-card.status-overdue {
+  background-color: #3d0000;
+  border-left: 4px solid #ff4d4f;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Print Styles for Receipts */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { font-family: 'Courier New', monospace; font-size: 12px; }
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1a1; }

@@ -1,0 +1,13 @@
+{
+  "name": "Don't Miss This Saturday POS",
+  "short_name": "DMTS POS",
+  "description": "World-class POS platform for restaurant and event management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1890FF",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
